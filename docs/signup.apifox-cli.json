@@ -1,0 +1,412 @@
+{
+  "apifoxCli": "1.1",
+  "info": {
+    "name": "校园活动报名 · 闭环验证",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "报名流程",
+      "id": "1",
+      "item": [
+        {
+          "name": "创建测试学生",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/students",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"接口测试\",\"studentNo\":\"T{{$timestamp}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"创建测试学生 HTTP 201\", function(){ pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"sid\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "id": "1",
+          "metaInfo": {
+            "type": "http",
+            "name": "创建测试学生"
+          }
+        },
+        {
+          "name": "创建活动",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"图书分享会\",\"category\":\"交流\",\"location\":\"报告厅\",\"capacity\":2,\"status\":\"OPEN\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"创建活动 HTTP 201\", function(){ pm.response.to.have.status(201); });",
+                  "pm.environment.set(\"aid\", pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "id": "2",
+          "metaInfo": {
+            "type": "http",
+            "name": "创建活动"
+          }
+        },
+        {
+          "name": "首次报名",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities/{{aid}}/registrations",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities",
+                "{{aid}}",
+                "registrations"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\":{{sid}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"首次报名 HTTP 201\", function(){ pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "id": "3",
+          "metaInfo": {
+            "type": "http",
+            "name": "首次报名"
+          }
+        },
+        {
+          "name": "重复报名",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities/{{aid}}/registrations",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities",
+                "{{aid}}",
+                "registrations"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\":{{sid}}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"重复报名 HTTP 409\", function(){ pm.response.to.have.status(409); });",
+                  "pm.test(\"重复错误码\",function(){pm.expect(pm.response.json().code).to.eql(\"ALREADY_REGISTERED\");});"
+                ]
+              }
+            }
+          ],
+          "id": "4",
+          "metaInfo": {
+            "type": "http",
+            "name": "重复报名"
+          }
+        },
+        {
+          "name": "核对名额",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities/{{aid}}/stats",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities",
+                "{{aid}}",
+                "stats"
+              ]
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"核对名额 HTTP 200\", function(){ pm.response.to.have.status(200); });",
+                  "pm.test(\"仅占一个名额\",function(){pm.expect(pm.response.json().remaining).to.eql(1);pm.expect(pm.response.json().registered).to.eql(1);});"
+                ]
+              }
+            }
+          ],
+          "id": "5",
+          "metaInfo": {
+            "type": "http",
+            "name": "核对名额"
+          }
+        },
+        {
+          "name": "查看名单",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities/{{aid}}/registrations",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities",
+                "{{aid}}",
+                "registrations"
+              ]
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"查看名单 HTTP 200\", function(){ pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "id": "6",
+          "metaInfo": {
+            "type": "http",
+            "name": "查看名单"
+          }
+        },
+        {
+          "name": "取消报名",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities/{{aid}}/registrations/{{sid}}",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities",
+                "{{aid}}",
+                "registrations",
+                "{{sid}}"
+              ]
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"取消报名 HTTP 204\", function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "id": "7",
+          "metaInfo": {
+            "type": "http",
+            "name": "取消报名"
+          }
+        },
+        {
+          "name": "名额已恢复",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities/{{aid}}/stats",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities",
+                "{{aid}}",
+                "stats"
+              ]
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"名额已恢复 HTTP 200\", function(){ pm.response.to.have.status(200); });",
+                  "pm.test(\"名额归还\",function(){pm.expect(pm.response.json().remaining).to.eql(2);});"
+                ]
+              }
+            }
+          ],
+          "id": "8",
+          "metaInfo": {
+            "type": "http",
+            "name": "名额已恢复"
+          }
+        },
+        {
+          "name": "删除空活动",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://127.0.0.1:18080/api/activities/{{aid}}",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "18080",
+              "path": [
+                "api",
+                "activities",
+                "{{aid}}"
+              ]
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"删除空活动 HTTP 204\", function(){ pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "id": "9",
+          "metaInfo": {
+            "type": "http",
+            "name": "删除空活动"
+          }
+        }
+      ]
+    }
+  ]
+}

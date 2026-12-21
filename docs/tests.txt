@@ -1,0 +1,11 @@
+﻿Test suite cn.campus.CampusTest
+H2 / local JAR build
+2026-12-21T15:02:27.448+08:00  INFO 19992 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:campus user=SA
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.520 s -- in cn.campus.CampusTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+MySQL 8.4.9 / dedicated campus_test database
+2026-12-20T22:58:40.574+08:00  INFO 40076 --- [           main] cn.campus.CampusTest                     : The following 1 profile is active: "mysql"
+2026-12-20T22:58:42.177+08:00  INFO 40076 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3d4ecc67
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.412 s -- in cn.campus.CampusTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0

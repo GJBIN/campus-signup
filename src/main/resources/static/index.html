@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 · 校园活动报名</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#144e41"/><path d="M8 12Q20 12 20 26Q20 12 32 12Q32 26 20 30Q8 26 8 12" fill="#cef99c"/><circle cx="20" cy="10" r="3" fill="#fff"/></svg>拾光<span>校园活动管理</span></div><div class="actions"><button id="newStudent">添加学生</button><button id="newActivity" class="primary">＋ 创建活动</button></div></div></header>
+<main class="wrap">
+<div class="intro"><div><small>CAMPUS  /  EVENTS</small><h1>活动工作台</h1></div><a href="/openapi.json" target="_blank">接口文档 ↗</a></div>
+<div class="grid">
+<section class="panel">
+<div class="bar"><h2>全部活动 <span id="count"></span></h2><button class="link" id="clear">重置筛选</button></div>
+<form class="filters" id="filters">
+<input name="keyword" aria-label="活动名称" placeholder="搜索活动名称" maxlength="80">
+<input name="category" aria-label="活动分类" placeholder="分类" list="types" maxlength="24">
+<select name="status" aria-label="报名状态"><option value="">全部状态</option><option value="OPEN">开放</option><option value="CLOSED">已关闭</option></select>
+<button type="submit">查询</button>
+</form>
+<datalist id="types"><option>技术</option><option>运动</option><option>艺术</option><option>公益</option><option>自然</option></datalist>
+<div id="activities"></div>
+<div class="pager" id="pages"></div>
+</section>
+<section class="panel" id="detail"><p class="empty">选择一场活动查看详情</p></section>
+</div>
+<footer>本地教学演示 · 请使用虚构学生信息 <span id="request" aria-live="polite"></span></footer>
+</main>
+<dialog id="modal"><form id="editor"><div class="bar"><h2></h2><button type="button" id="close" aria-label="关闭">×</button></div>
+<div id="fields"></div><p id="formError" role="alert"></p><button class="primary save">保存</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
